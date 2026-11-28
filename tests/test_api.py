@@ -1,4 +1,5 @@
 """Tests of the web API, through HTTP requests, on a database in memory."""
+
 from datetime import date
 from decimal import Decimal
 
@@ -84,6 +85,7 @@ def test_a_date_that_is_not_a_date_is_422(client):
 
 
 def test_delete_a_transaction(client):
-    # TODO 3: delete transaction 1 and check the status code; then ask for it
-    #         and check that it no longer exists.
-    pytest.fail("not written yet")
+    response = client.delete("/api/transactions/1")
+
+    assert response.status_code == 204
+    assert client.get("/api/transactions/1").status_code == 404

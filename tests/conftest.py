@@ -10,7 +10,7 @@ from ledger.db import Base
 
 @pytest.fixture
 def session():
-    """A session on a new, empty database in memory, with the tables created."""
+    """An empty database in memory, new for each test."""
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
@@ -19,4 +19,3 @@ def session():
     Base.metadata.create_all(engine)
     with Session(engine) as session:
         yield session
-    engine.dispose()
